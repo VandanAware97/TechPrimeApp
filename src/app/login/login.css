@@ -1,0 +1,73 @@
+.login-wrapper {
+    position: relative;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+/* Custom blue header background */
+.bg-blue-header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 60vh;
+    background: linear-gradient(135deg, #054388 0%, #0072bc 100%);
+    border-bottom-left-radius: 15% ;
+    /* border-bottom-right-radius: 50% 15%; */
+}
+
+/* Ensure content sits on top of the background */
+.z-index-up {
+    position: relative;
+    z-index: 5;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 15px;
+}
+
+/* Matching the blue color for the button */
+.btn-primary {
+    background-color: #054388;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #002b5c;
+}
+
+/* Simple styling for the input focus */
+.form-control:focus {
+    box-shadow: none;
+    border-color: #054388;
+}
+
+span{
+    color: red;
+}
+
+.input-group-border.ng-invalid.ng-touched{
+    border: 2px solid red;
+}
+
+.input-group-border.ng-invalid.ng-dirty {
+  border: 2px solid red;
+}
+.input-group-border.required.ng-touched{
+    border: 2px solid red;
+   
+}
+.ng-submitted input.ng-invalid {
+  border: 2px solid red;
+}
+
+#pass{
+    border-right: hidden;
+}
+#pass1{
+    border-left: hidden;
+}
+.error-border{
+     border: 2px solid red;
+}

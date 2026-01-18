@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Project</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+</head>
+<body>
+    <div class="main-container">
+    <div class="container-fluid bg-light">
+    <div class="bg-blue-header p-4 d-flex align-items-start text-white">
+        <a routerLink="/login"><button class="btn text-white">
+            <i class="bi bi-chevrlon-left"></i>&lt; Create Project
+        </button></a>
+        <div class="logo-icon">
+         <a href="">   <img src="Logo.svg" alt="TechPrime Logo" width="60px"></a>
+        </div>
+        </div>
+    </div>
+
+    <form [formGroup]="create_project">
+          <div class="nav-container">
+        <div class="dashboard">
+        <a routerLink=""><img src="Dashboard.svg"></a>
+        </div>
+        <div class="create-project">
+        <a routerLink="/create_project"><img src="create-project-active.svg"></a>
+        </div>
+        <div class="project-list">
+        <a routerLink="/project_list"><img src="Project-list.svg"></a>
+        </div>
+        </div>
+        
+    <div class="container" >
+        <div class="form-container">
+        <div class="card-shadow-sm border-0 main-form-card">
+            <div class="card-body p-4">
+                <div class="row mb-4 align-items-start">
+                    <div class="col-md-9">
+                        <textarea class="form-control" placeholder="Enter Project Theme" rows="3" formControlName="theme"></textarea>
+                        <div *ngIf="theme?.touched && theme?.invalid">
+                            <span *ngIf="theme?.errors?.['required']">Please Enter Project theme</span>
+                            <span *ngIf="theme?.errors?.['minlength']">Please Enter atleast 5 characters</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-end">
+                        <button class="btn btn-primary rounded-pill px-4 py-2" (click)="addProject()">Save Project</button>
+                    </div> 
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Reason</label>
+                            <select class="form-select" formControlName="reason">
+                                <option>For Business</option>
+                                <option></option>
+                                <option></option>
+                            </select>
+                            <div *ngIf="reason?.touched && reason?.invalid">
+                                <span *ngIf="reason?.errors?.['required']">Please select reason</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Type</label>
+                            <select class="form-select" formControlName="type">
+                                <option>Internal</option>
+                                <option></option>
+                                <option></option>
+                            </select>
+                            <div *ngIf="type?.touched && type?.invalid">
+                                <span *ngIf="type?.errors?.['required']">please select type</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Division</label>
+                            <select class="form-select" formControlName="division">
+                                <option>Filters</option>
+                                <option></option>
+                                <option></option>
+                            </select>
+                            <div *ngIf="division?.touched && division?.invalid">
+                                <span *ngIf="division?.errors?.['required']">please select division</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Category</label>
+                            <select class="form-select" formControlName="category">
+                                <option>Quality A</option>
+                                <option></option>
+                                <option></option>
+                            </select>
+
+                            <div *ngIf="category?.touched && category?.invalid">
+                                <span *ngIf="category?.errors?.['required']">please select category</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Priority</label>
+                            <select class="form-select" formControlName="priority">
+                                <option>High</option>
+                                <option></option>
+                                <option></option>
+                            </select>
+                            <div *ngIf="priority?.touched && priority?.invalid">
+                                <span *ngIf="priority?.errors?.['required']">please select priority</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Department</label>
+                            <select class="form-select" formControlName="department">
+                                <option>Strategy</option>
+                                <option></option>
+                                <option></option>
+                            </select>
+                            <div *ngIf="department?.touched && department?.invalid">
+                                <span *ngIf="department?.errors?.['required']">please select department</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Start Date as per Project Plan</label>
+                            <input type="date" class="form-control" formControlName="start_date">
+                            <div *ngIf="start_date?.touched && start_date?.invalid">
+                                <span *ngIf="start_date?.errors?.['required']">Please select project start date</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">End Date as per Project Plan</label>
+                            <input type="date" class="form-control" formControlName="end_date">
+                            <div *ngIf="end_date?.touched && end_date?.invalid">
+                                <span *ngIf="end_date?.errors?.['required']">please select project end date</span>
+                            </div>
+                        </div>
+
+                         <div class="col-md-4">
+                            <label class="form-label text-muted small">Location</label>
+                            <select class="form-select" formControlName="location">
+                                <option>Pune</option>
+                                <option></option>
+                                <option></option>
+                            </select>
+                            <div *ngIf="location?.touched && location?.invalid">
+                                <span *ngIf="location?.errors?.['required']">please select location</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-end">
+                            <span class="text-muted">Status:<strong>{{status}}</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    </div>
+      </form>
+    </div>
+</body>
+</html>
