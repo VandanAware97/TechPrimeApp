@@ -52,9 +52,11 @@
     justify-content: flex-start;
     align-items: flex-start;
     width:100%;
+    height: 100%;
+    min-height: fit-content;
     min-width:fit-content;
     top: 100px;
-    left: 10px;
+    left: 30px;
     border: 1px solid #ccc;
     border-radius: 15px;
     z-index:10;
@@ -112,7 +114,25 @@ span{
     box-shadow: none;
 }
 .sort-by-list{
-    margin-right: -150%;
+    margin-right: -170%;
     margin-top: 20px;
 
+}
+
+.pagination-position{
+    margin-top: 8%;
+    margin-bottom: 10%;
+    position: relative;
+    border: none;
+}
+
+.logout{
+      position:fixed;
+    left: 40px;
+    top:90%;
+    transform: translateY(-50);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 1050;
 }

@@ -78,3 +78,15 @@
 span{
     color:red;
 }
+
+
+.logout{
+      position:fixed;
+    left: 40px;
+    top:90%;
+    transform: translateY(-50);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 1050;
+}

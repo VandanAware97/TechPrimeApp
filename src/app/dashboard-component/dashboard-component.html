@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Project</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+</head>
+<body>
+    <div class="main-container">
+    <div class="container-fluid bg-light">
+    <div class="bg-blue-header p-4 d-flex align-items-start text-white">
+        <a routerLink="/project_list"><button class="btn text-white">
+            <i class="bi bi-chevrlon-left"></i>Dashboard
+        </button></a>
+        <div class="logo-icon">
+         <a href="">   <img src="Logo.svg" alt="TechPrime Logo" width="60px"></a>
+        </div>
+        </div>
+    </div>
+
+    <div>
+          <div class="nav-container">
+        <div class="dashboard">
+        <a routerLink="/dashboard"><img src="Dashboard-active.svg"></a>
+        </div>
+        <div class="create-project">
+        <a routerLink="/create_project"><img src="create-project.svg"></a>
+        </div>
+        <div class="project-list">
+        <a routerLink="/project_list"><img src="Project-list.svg"></a>
+        </div>
+        </div>
+        </div>
+        
+        <div class="logout">
+          <div class="btn-logout">
+             <a routerLink="/login"><img src="Logout.svg"></a>
+          </div>
+        </div>
+
+<div class="dashboard-wrapper">
+  <div class="stats-row">
+    <div class="card total-card"><span>Total Projects</span><h1>{{stats.total}}</h1></div>
+    <div class="card closed-card"><span>Closed</span><h1>{{stats.closed}}</h1></div>
+    <div class="card running-card"><span>Running</span><h1>{{stats.running}}</h1></div>
+    <div class="card delay-card"><span>Closure Delay</span><h1>{{stats.delay}}</h1></div>
+    <div class="card cancel-card"><span>Cancelled</span><h1>{{stats.cancelled}}</h1></div>
+  </div>
+
+  <div class="chart-container" style="background: transparent; padding-left: 150px;">
+    <h4>Department wise - Total Vs Closed</h4>
+    <div style="display:block; height:300px; position: relative;">
+      <canvas baseChart
+        [data]="barChartData"
+        [options]="barChartOptions"
+        [type]="'bar'">
+      </canvas>
+    </div>
+  </div>
+</div>
+      
+    </div>
+</body>
+</html>

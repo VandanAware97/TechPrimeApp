@@ -23,7 +23,7 @@
     <form>
          <div class="nav-container">
         <div class="dashboard">
-        <a routerLink=""><img src="Dashboard.svg"></a>
+        <a routerLink="/dashboard"><img src="Dashboard.svg"></a>
         </div>
         <div class="create-project">
         <a routerLink="/create_project"><img src="create-project.svg"></a>
@@ -32,15 +32,21 @@
         <a routerLink="/project_list"><img src="Project-list-active.svg"></a>
         </div>
         </div>
+
+        <div class="logout">
+          <div class="btn-logout">
+             <a routerLink="/login"><img src="Logout.svg"></a>
+          </div>
+        </div>
     <div class="container" >
         <div class="d-flex justify-content-between mb-4">
         <div class="search-btn ">
-            <input type="text" class="btn btn-search" placeholder="&#x1F50D; search" (input)="searchTerms.set($any($event.target).value)">
+            <input type="text" class="btn btn-search" placeholder="&#x1F50D; search" (input)="onSearchChange($event)">
         </div>
 
        <div class="sort-by-list d-flex align-items-center">
             <label for="sort" class="me-2 fw-bold text-secondary text-nowrap">Sort by : </label>
-            <select class="form-select w-auto" (change)="sortColumn.set($any($event.target).value)">
+            <select class="form-select w-auto" (change)="toggleSort($any($event.target).value)">
                 <option value="reason">Reason</option>
                 <option value="type">Type</option>
                 <option value="theme">Name</option>
@@ -75,7 +81,7 @@
 </thead>
 
    <tbody>
-  <tr *ngFor="let p of filteredProjects()">
+  <tr *ngFor="let p of $any(pagedProjects())">
     <th scope="row" style="white-space:nowrap;">{{p.theme}}<p class="text text-muted">{{p.start_date | date:'MMM-dd,yyyy'}} to {{p.end_date | date:'MMM-dd,yyyy'}}</p></th>
      <td>{{p.reason}}</td>
     <td>{{p.type}}</td>
@@ -85,17 +91,13 @@
     <td>{{p.department}}</td>
     <td>{{p.location}}</td>
     <th scope="row">{{p.status}}</th>
-    <td><button type="button" class="btn btn-primary rounded-pill px-3" (click)="updateStatus(p.id,'Running')">Start</button> </td>
-    <td><button type="button" class="btn btn-outline-primary rounded-pill px-3" (click)="updateStatus(p.id,'Closed')">Close</button> </td>
-    <td><button type="button" class=" btn btn-outline-primary rounded-pill px-2" (click)="updateStatus(p.id,'Cancelled')">Cancel</button> </td>
+    <td><button type="button" [disabled]="p.status=='Running'" class="btn btn-primary rounded-pill px-3" (click)="updateStatus(p.id,'Running')">Start</button> </td>
+    <td><button type="button" [disabled]="p.status=='Closed'" class="btn btn-outline-primary rounded-pill px-3" (click)="updateStatus(p.id,'Closed')">Close</button> </td>
+    <td><button type="button" [disabled]="p.status=='Cancelled'" class=" btn btn-outline-primary rounded-pill px-2" (click)="updateStatus(p.id,'Cancelled')">Cancel</button> </td>
    </tr>   
    </tbody>
 
 
-<div *ngIf="projects.length==0">
-  <span class="alert alert-danger text-center">{{errorMsg}}</span>
-</div>
- 
 </table>
 </div>
             </div>
@@ -103,7 +105,40 @@
         </div>
     </div>
     </div>
+
+<!-- <div *ngIf="projects.length==0">
+  <span class="alert alert-danger text-center">{{errorMsg}}</span>
+</div> -->
+
     </form>
+<nav>
+  <ul class="pagination justify-content-center pagination-position">
+    
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <a class="page-link" (click)="setPage(currentPage - 1)" style="cursor: pointer;">
+        &laquo;
+      </a>
+    </li>
+
+    <li *ngFor="let _ of [].constructor(totalPages()); let i = index" 
+        class="page-item" 
+        [class.active]="currentPage === i + 1">
+      <a class="page-link" (click)="setPage(i + 1)" style="cursor: pointer;">
+        {{ i + 1 }}
+      </a>
+    </li>
+
+    <li class="page-item" [class.disabled]="currentPage === totalPages()">
+      <a class="page-link" (click)="setPage(currentPage + 1)" style="cursor: pointer;">
+        &raquo;
+      </a>
+    </li>
+
+  </ul>
+</nav>
+     <!-- <p>Sorting by: {{ sortColumn() }} | Direction: {{ sortDirection() }}</p> -->
+     
        </div>
+       
 </body>
 </html>

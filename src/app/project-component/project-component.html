@@ -11,7 +11,7 @@
     <div class="main-container">
     <div class="container-fluid bg-light">
     <div class="bg-blue-header p-4 d-flex align-items-start text-white">
-        <a routerLink="/login"><button class="btn text-white">
+        <a routerLink="/dashboard"><button class="btn text-white">
             <i class="bi bi-chevrlon-left"></i>&lt; Create Project
         </button></a>
         <div class="logo-icon">
@@ -23,7 +23,7 @@
     <form [formGroup]="create_project">
           <div class="nav-container">
         <div class="dashboard">
-        <a routerLink=""><img src="Dashboard.svg"></a>
+        <a routerLink="/dashboard"><img src="Dashboard.svg"></a>
         </div>
         <div class="create-project">
         <a routerLink="/create_project"><img src="create-project-active.svg"></a>
@@ -33,6 +33,13 @@
         </div>
         </div>
         
+        
+        <div class="logout">
+          <div class="btn-logout">
+             <a routerLink="/login"><img src="Logout.svg"></a>
+          </div>
+        </div>
+
     <div class="container" >
         <div class="form-container">
         <div class="card-shadow-sm border-0 main-form-card">
@@ -52,9 +59,9 @@
                         <div class="col-md-4">
                             <label class="form-label text-muted small">Reason</label>
                             <select class="form-select" formControlName="reason">
-                                <option>For Business</option>
-                                <option></option>
-                                <option></option>
+                                <option>Business</option>
+                                <option>DealerShip</option>
+                                <option>Transport</option>
                             </select>
                             <div *ngIf="reason?.touched && reason?.invalid">
                                 <span *ngIf="reason?.errors?.['required']">Please select reason</span>
@@ -64,8 +71,8 @@
                             <label class="form-label text-muted small">Type</label>
                             <select class="form-select" formControlName="type">
                                 <option>Internal</option>
-                                <option></option>
-                                <option></option>
+                                <option>External</option>
+                                <option>Vendor</option>
                             </select>
                             <div *ngIf="type?.touched && type?.invalid">
                                 <span *ngIf="type?.errors?.['required']">please select type</span>
@@ -75,8 +82,10 @@
                             <label class="form-label text-muted small">Division</label>
                             <select class="form-select" formControlName="division">
                                 <option>Filters</option>
-                                <option></option>
-                                <option></option>
+                                <option>Compressor</option>
+                                <option>Pumps</option>
+                                 <option>Glass</option>
+                                  <option>Water Heater</option>
                             </select>
                             <div *ngIf="division?.touched && division?.invalid">
                                 <span *ngIf="division?.errors?.['required']">please select division</span>
@@ -86,8 +95,9 @@
                             <label class="form-label text-muted small">Category</label>
                             <select class="form-select" formControlName="category">
                                 <option>Quality A</option>
-                                <option></option>
-                                <option></option>
+                                <option>Quality B</option>
+                                <option>Quality C</option>
+                                <option>Quality D</option>
                             </select>
 
                             <div *ngIf="category?.touched && category?.invalid">
@@ -98,8 +108,8 @@
                             <label class="form-label text-muted small">Priority</label>
                             <select class="form-select" formControlName="priority">
                                 <option>High</option>
-                                <option></option>
-                                <option></option>
+                                <option>Low</option>
+                                <option>Medium</option>
                             </select>
                             <div *ngIf="priority?.touched && priority?.invalid">
                                 <span *ngIf="priority?.errors?.['required']">please select priority</span>
@@ -109,8 +119,10 @@
                             <label class="form-label text-muted small">Department</label>
                             <select class="form-select" formControlName="department">
                                 <option>Strategy</option>
-                                <option></option>
-                                <option></option>
+                                <option>Finance</option>
+                                <option>Quality</option>
+                                <option>Maintainance</option>
+                                <option>Stores</option>
                             </select>
                             <div *ngIf="department?.touched && department?.invalid">
                                 <span *ngIf="department?.errors?.['required']">please select department</span>
@@ -135,8 +147,8 @@
                             <label class="form-label text-muted small">Location</label>
                             <select class="form-select" formControlName="location">
                                 <option>Pune</option>
-                                <option></option>
-                                <option></option>
+                                <option>Mumbai</option>
+                                <option>Delhi</option>
                             </select>
                             <div *ngIf="location?.touched && location?.invalid">
                                 <span *ngIf="location?.errors?.['required']">please select location</span>

@@ -8,11 +8,11 @@
       "division": "compressor ",
       "category": "quality A ",
       "priority": "high ",
-      "department": "strategy ",
+      "department": "Maintainance",
       "start_date": "2026-01-14 ",
       "end_date": "2026-01-24 ",
       "location": "pune",
-      "status": "Cancelled"
+      "status": "Running"
     },
     {
       "id": "2",
@@ -22,11 +22,11 @@
       "division": "filters",
       "category": "quality A ",
       "priority": "high ",
-      "department": "strategy ",
+      "department": "Strategy",
       "start_date": "2026-14-01 ",
       "end_date": "2026-01-24 ",
       "location": "mumbai",
-      "status": "Running"
+      "status": "Closed"
     },
     {
       "id": "3",
@@ -36,11 +36,11 @@
       "division": "compressor ",
       "category": "quality A ",
       "priority": "high ",
-      "department": "strategy ",
+      "department": "Stores",
       "start_date": "2026-01-18 ",
       "end_date": "2026-01-31 ",
       "location": "mumbai",
-      "status": "running"
+      "status": "Cancelled"
     },
     {
       "id": "4",
@@ -50,39 +50,32 @@
       "division": "compressor ",
       "category": "quality A ",
       "priority": "high ",
-      "department": "strategy ",
+      "department": "Strategy",
       "start_date": "2026-01-26 ",
       "end_date": "2026-03-26 ",
       "location": "pune",
-      "status": "running"
-    },
-    {
-      "id": "4be8",
-      "theme": "gfgfggfgfg",
-      "reason": "For Business",
-      "type": "Internal",
-      "division": "Filters",
-      "category": "Quality A",
-      "priority": "High",
-      "department": "Strategy",
-      "start_date": "2026-01-08",
-      "end_date": "2026-01-31",
-      "location": "Pune",
-      "status": "Closed"
-    },
-    {
-      "id": "80b8",
-      "theme": "fggfgfgg",
-      "reason": "For Business",
-      "type": "Internal",
-      "division": "Filters",
-      "category": "Quality A",
-      "priority": "High",
-      "department": "Strategy",
-      "start_date": "2026-01-13",
-      "end_date": "2026-01-31",
-      "location": "Pune",
       "status": "Running"
+    },
+    {
+      "id": "5",
+      "theme": "Sticker Management",
+      "reason": "DealerShip",
+      "type": "Internal",
+      "division": "Pumps",
+      "category": "Quality C",
+      "priority": "High",
+      "department": "Strategy",
+      "start_date": "2026-01-05",
+      "end_date": "2026-01-28",
+      "location": "Mumbai",
+      "status": "Closed"
+    }
+  ],
+  "login_details": [
+    {
+      "email": "vandan@gmail.com",
+      "password": "Vandan@1211",
+      "id": 1
     }
   ]
 }

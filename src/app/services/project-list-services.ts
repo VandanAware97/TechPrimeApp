@@ -10,6 +10,16 @@ import { project_list } from '../project-list/project_list.dto';
 })
 export class ProjectListServices {
  url:string="http://localhost:3000/project_list";
+
+ private projectsSource = new BehaviorSubject<any[]>([]); // Your list of projects
+  project$ = this.projectsSource.asObservable();
+  setProjects(projects: any[]) {
+  this.projectsSource.next(projects);}
+
+updateProjects(newList: any[]) {
+    this.projectsSource.next(newList);
+  }
+
  constructor(private http:HttpClient){
 
  }

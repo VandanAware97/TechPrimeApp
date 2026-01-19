@@ -22,7 +22,7 @@
     <div class="card border-0 shadow-lg p-4 login-card z-index-up">
       <h5 class="text-center text-secondary mb-4">Login to get started</h5>
       
-      <form [formGroup]="loginform">
+      <form [formGroup]="loginform" (ngSubmit)="onSubmit()">
         <div class="mb-3">
           <label class="form-label small text-muted">Email</label>
           <input type="email" class="form-control input-group-border" placeholder="Enter Email" name="email" formControlName="email">
@@ -35,11 +35,11 @@
         <div class="mb-2">
           <label class="form-label small text-muted" name="password" >Password</label>
           <div class="input-group ">
-            <input type="password" class="form-control border-end-0 input-group-border" formControlName="password" name="password">
+            <input [type]="hidePassword? 'password' : 'text'" class="form-control border-end-0 input-group-border" formControlName="password" name="password">
               <span *ngIf="password?.touched && password?.invalid" class="input-group-text bg-white error-border border-start-0">
-                  <i class="bi bi-eye-slash"><img src="hide-password.svg"></i> </span>
+                  <i [class]="hidePassword ? 'bi bi-eye-slash' : 'bi bi-eye'"><img src="hide-password.svg" (click)="togglePasswordVisibility()"></i> </span>
             <span *ngIf="password?.valid && password?.touched" class="input-group-text bg-white border-start-0">
-              <i class="bi bi-eye-slash"><img src="hide-password.svg"></i> </span> 
+            <i [class]="hidePassword ? 'bi bi-eye-slash' : 'bi bi-eye'"><img src="hide-password.svg" (click)="togglePasswordVisibility()"></i>  </span> 
             
             </div>
               <div *ngIf="password?.touched && password?.invalid">
@@ -53,7 +53,7 @@
         </div>
 
         <div class="text-center mt-4">
-          <button type="submit" [disabled]="loginform.invalid" class="btn btn-primary rounded-pill px-5 w-75" (click)="login()">Login</button>
+          <button type="submit" [disabled]="loginform.invalid" class="btn btn-primary rounded-pill px-5 w-75">Login</button>
         </div>
       </form>
     </div>

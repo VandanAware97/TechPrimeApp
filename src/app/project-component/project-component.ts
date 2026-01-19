@@ -74,7 +74,9 @@ addProject(){
 this.project=this.create_project.value;
 this.projectServices.saveProject(this.project).subscribe((data:any)=>{
   alert("Project Added");
+  this.projectServices.setProjects(data);
   this.router.navigate(['/project_list']);
+
 })
 }
 
