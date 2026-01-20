@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { ProjectListComponent } from './project-component.dto';
 import { ProjectListServices } from '../services/project-list-services';
 
 @Component({
   selector: 'app-project-component',
-  imports: [RouterLink,CommonModule,ReactiveFormsModule],
+  imports: [RouterLink,CommonModule,ReactiveFormsModule,RouterLinkActive],
   templateUrl: './project-component.html',
   styleUrl: './project-component.css',
 })

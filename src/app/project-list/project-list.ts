@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, effect, inject, OnInit, signal } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ProjectListServices } from '../services/project-list-services';
 import { ProjectListComponent } from '../project-component/project-component.dto';
 import { project_list } from './project_list.dto';
@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-project-list',
-  imports: [RouterLink,MatTableModule,FormsModule,ReactiveFormsModule,CommonModule],
+  imports: [RouterLink,MatTableModule,FormsModule,ReactiveFormsModule,CommonModule,RouterLinkActive],
   templateUrl: './project-list.html',
   changeDetection:ChangeDetectionStrategy.OnPush,
   styleUrl: './project-list.css',

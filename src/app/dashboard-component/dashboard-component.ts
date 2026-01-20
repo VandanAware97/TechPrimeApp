@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { delay } from 'rxjs';
 import { ProjectListServices } from '../services/project-list-services';
 import { BaseChartDirective } from 'ng2-charts';
@@ -11,7 +11,7 @@ Chart.register(...registerables);
 
 @Component({
   selector: 'app-dashboard-component',
-  imports: [RouterLink,BaseChartDirective],
+  imports: [RouterLink,BaseChartDirective,RouterLinkActive],
   templateUrl: './dashboard-component.html',
   styleUrl: './dashboard-component.css',
 })

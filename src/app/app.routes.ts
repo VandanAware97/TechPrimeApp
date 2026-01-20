@@ -5,6 +5,7 @@ import { ProjectList } from './project-list/project-list';
 import { NgModule } from '@angular/core';
 import { authGuard } from './auth.guard';
 import { DashboardComponent } from './dashboard-component/dashboard-component';
+import { ForgotPassword } from './forgot-password/forgot-password';
 
 
 export const routes: Routes = [
@@ -13,6 +14,7 @@ export const routes: Routes = [
     {path:'create_project',component:ProjectComponent,canActivate: [authGuard]},
     {path:'project_list',component:ProjectList,canActivate: [authGuard]},
     {path:'dashboard',component:DashboardComponent,canActivate:[authGuard]},
+    {path:'forgot-password',component:ForgotPassword},
     {path:'**',component:Login}
 ]
 

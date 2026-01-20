@@ -136,3 +136,33 @@ span{
     gap: 25px;
     z-index: 1050;
 }
+
+
+.sidebar-item {
+  position: relative; /* Essential for the line to stick here */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ /*height: 30px;*/
+  cursor: pointer;
+  color: #ccc;
+  transition: 0.3s;
+}
+
+/* This creates the blue line */
+.active::before {
+  content: "";
+  position: absolute;
+  left: -55%;          /* Sticks to the very left edge */
+  top: 3%;         /* Adjust these to make the line shorter or longer */
+  bottom: 1%;
+  width: 5px;       /* Thickness of the line */
+  background-color: #0056b3; 
+  border-radius: 0 4px 4px 0; /* Rounds the inner corners of the line */
+}
+
+/* Active Icon Color */
+.active {
+  color: #0056b3;
+  background-color: #f0f7ff; /* Optional light blue hover/active background */
+}
