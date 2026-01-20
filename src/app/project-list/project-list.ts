@@ -20,6 +20,16 @@ export class ProjectList implements OnInit {
   sortColumn = signal<string>('theme');
   sortDirection = signal<'asc' | 'desc'>('asc');
 
+proj:ProjectListServices=inject(ProjectListServices);
+plist:project_list[]=[];
+errorMsg!:any;
+
+  // pagedProjects: any[] = []; // Projects displayed on current page
+  currentPage: any = 1;
+  itemsPerPage: number = 10;
+  // totalPages: number = 0;
+
+
 pagedProjects = computed<project_list[]>(() => {
 
   const filtered = this.filteredProjects();
@@ -39,13 +49,8 @@ pagedProjects = computed<project_list[]>(() => {
 totalPages = computed(() => {
   return Math.ceil(this.filteredProjects().length / this.itemsPerPage) || 1;
 });
-  // pagedProjects: any[] = []; // Projects displayed on current page
-  currentPage: any = 1;
-  itemsPerPage: number = 10;
-  // totalPages: number = 0;
-proj:ProjectListServices=inject(ProjectListServices);
-plist:project_list[]=[];
-errorMsg!:any;
+
+
  constructor(private cd:ChangeDetectorRef, private projectService:ProjectListServices){
   //this.showProject();
   effect(() => {
@@ -56,24 +61,18 @@ errorMsg!:any;
  }
   ngOnInit(): void {
   this.proj.getproject_list().subscribe((data) => {
-    this.projects.set(data)});
+    this.projects.set(data)
+  });
    // this.projectService.setProjects(this.projects());
   }
-
-
-
 
  showProject(){
   return this.proj.getproject_list().subscribe((data: any) => {
       // Ensure data is the array itself, not wrapped in another array
-      // If your API returns { data: [...] }, use data.data
     this.projects.set(data); 
-      
-      // If you still need this.plist for other things:
+      // If still need this.plist for other things:
       this.plist = data; 
-      
       console.log('Data loaded:', data);
-
      // this.totalPages=Math.ceil(this.projects.length/this.itemsPerPage);
       this.setPage(1);
   },
@@ -90,9 +89,6 @@ setPage(page: number) {
     this.currentPage = page;
     const startIndex = (page - 1) * this.itemsPerPage;
     const endIndex = startIndex + this.itemsPerPage;
-    
-    // Slice the array to show only 10 records
-   // this.pagedProjects = this.projects().slice(startIndex, endIndex);
   }
 
 //updating status 
@@ -109,6 +105,7 @@ updateStatus(id:any , newStatus:string){
   }
 )
 }
+
 filteredProjects = computed<project_list[]>(() => {
     let rawData = this.projects() || [] ;
      const search = this.searchTerms().toLowerCase();
@@ -117,12 +114,6 @@ filteredProjects = computed<project_list[]>(() => {
     if (!Array.isArray(list)) {
     return [];
   }
-
-    //search projects
-
-// if(search){
-//   list=list.filter(p=>Object.values(p).some(val=>String(val).toLowerCase().includes(search)))
-// }
 
 const raw = this.projects();
 const col = this.sortColumn();

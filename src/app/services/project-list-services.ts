@@ -13,8 +13,10 @@ export class ProjectListServices {
 
  private projectsSource = new BehaviorSubject<any[]>([]); //  list of projects
   project$ = this.projectsSource.asObservable();
+
   setProjects(projects: any[]) {
-  this.projectsSource.next(projects);}
+  this.projectsSource.next(projects);
+}
 
 updateProjects(newList: any[]) {
     this.projectsSource.next(newList);
@@ -52,12 +54,4 @@ updateProjects(newList: any[]) {
     return throwError(()=>new Error(errorMessege));
    }
 
-  //  private projectSubject= new BehaviorSubject<project_list[]>([]);
-  //  project$ = this.projectSubject.asObservable();
-
-  //  refreshProjects(){
-  //   this.http.get<project_list[]>('/project-list/project_list').subscribe(data=>{
-  //     this.projectSubject.next(data);
-  //   })
-  //  }
 }
